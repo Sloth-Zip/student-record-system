@@ -75,12 +75,25 @@ void print(int roll, const Student& s) {
               << s.name << '\n';
 }
 
+// Prints every student who has the highest marks, so ties are all shown.
+void showTopper(const Records& records) {
+    if (records.empty()) {
+        std::cout << "No records yet.\n";
+        return;
+    }
+    double highest = 0;
+    for (const auto& [roll, s] : records)
+        if (s.marks > highest) highest = s.marks;
+    for (const auto& [roll, s] : records)
+        if (s.marks == highest) print(roll, s);
+}
+
 int main() {
     Records records = load();
 
     while (true) {
-        std::cout << "\n1. Add  2. List  3. Search  4. Update marks  5. Delete  0. Exit\n";
-        int choice = static_cast<int>(readNumber("Choice: ", 0, 5, true));
+        std::cout << "\n1. Add  2. List  3. Search  4. Update marks  5. Delete  6. Topper  0. Exit\n";
+        int choice = static_cast<int>(readNumber("Choice: ", 0, 6, true));
 
         if (choice == 0) break;
 
@@ -88,6 +101,11 @@ int main() {
             if (records.empty()) std::cout << "No records yet.\n";
             else std::cout << std::left << std::setw(8) << "Roll" << std::setw(8) << "Marks" << "Name\n";
             for (const auto& [roll, s] : records) print(roll, s);
+            continue;
+        }
+
+        if (choice == 6) {
+            showTopper(records);
             continue;
         }
 
