@@ -18,5 +18,17 @@ g++ -std=c++17 main.cpp -o students
 ./students
 ```
 
+## Example output
+Listing three students, then asking for the topper:
+
+```
+Roll    Marks   Name
+101     88      Aisha
+102     92      Rohan
+103     79      Meera
+
+102     92      Rohan
+```
+
 ## Concepts used
 Structs, `std::map`, functions, file handling and input validation.
